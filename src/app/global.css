@@ -1,9 +1,21 @@
+/* Single snap container — applying this on both html and body caused competing
+   snap contexts and flicker when GameContainer snap-align was enabled. */
 html {
   scroll-snap-type: y proximity;
 }
 
-body {
-  scroll-snap-type: y proximity;
+/*
+ * Mild snap while a game round is active (see GameContainer shouldSnap).
+ * - start (not center): center on a min-height 100vh / often-taller target
+ *   recalculates on image/layout shifts and fights scrollIntoView.
+ * - fine pointer only: touch / coarse pointers skip snap (issue #19).
+ * - md+: matches the previous intent of snap only from the md breakpoint up.
+ */
+@media (min-width: 48em) and (hover: hover) and (pointer: fine) {
+  .game-container--snap {
+    scroll-snap-align: start;
+    scroll-snap-stop: normal;
+  }
 }
 
 .simple-keyboard.hg-theme-default.customKeyboardTheme {
