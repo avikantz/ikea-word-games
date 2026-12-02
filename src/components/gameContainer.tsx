@@ -9,18 +9,19 @@ interface GameContainerProps extends Partial<BoxProps> {
   shouldSnap?: boolean;
 }
 
-export const GameContainer = forwardRef<HTMLDivElement, GameContainerProps>(({ shouldSnap, children, ...props }, ref) => (
-  <Box
-    minH="100vh"
-    id="gameContainer"
-    // TODO: Enable this when we have a better way to handle the scroll snap
-    // scrollSnapAlign={shouldSnap ? { md: "center" } : undefined}
-    {...props}
-    ref={ref}
-  >
-    <VStack alignItems="stretch" py={PADDING.DEFAULT} minH="100vh" justifyContent="space-between" spacing={PADDING.LG}>
-      {children}
-    </VStack>
-  </Box>
-));
+export const GameContainer = forwardRef<HTMLDivElement, GameContainerProps>(
+  ({ shouldSnap, children, className, ...props }, ref) => (
+    <Box
+      minH="100vh"
+      id="gameContainer"
+      className={[shouldSnap ? "game-container--snap" : undefined, className].filter(Boolean).join(" ") || undefined}
+      {...props}
+      ref={ref}
+    >
+      <VStack alignItems="stretch" py={PADDING.DEFAULT} minH="100vh" justifyContent="space-between" spacing={PADDING.LG}>
+        {children}
+      </VStack>
+    </Box>
+  ),
+);
 GameContainer.displayName = "GameContainer";
